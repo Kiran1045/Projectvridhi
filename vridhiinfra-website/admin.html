@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Vridhi Infra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Login -->
+  <div id="login-page" class="login-page">
+    <div class="login-card">
+      <div class="login-card__logo">
+        <div class="login-card__logo-icon">V</div>
+        Vridhi Infra
+      </div>
+      <h1>Admin Login</h1>
+      <p class="login-card__sub">Sign in to manage projects and site content.</p>
+      <div id="login-error" class="form-error">Incorrect password. Please try again.</div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="Enter admin password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn--primary">Sign In</button>
+      </form>
+      <p class="login-card__back"><a href="index.html">&larr; Back to website</a></p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="admin-layout" class="admin-layout">
+    <header class="admin-header">
+      <div class="admin-header__brand">
+        Vridhi Infra
+        <span class="admin-header__badge">Admin</span>
+      </div>
+      <div class="admin-header__actions">
+        <a href="index.html" class="btn btn--secondary btn--sm" target="_blank">View Site</a>
+        <button id="logout-btn" class="btn btn--secondary btn--sm">Logout</button>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      <aside class="admin-sidebar">
+        <button class="admin-nav__item active" data-panel="projects">Projects</button>
+        <button class="admin-nav__item" data-panel="settings">Site Settings</button>
+      </aside>
+
+      <main class="admin-main">
+        <!-- Projects Panel -->
+        <section id="panel-projects" class="panel active">
+          <div class="panel__header">
+            <div>
+              <h2 class="panel__title">Manage Projects</h2>
+              <p class="panel__subtitle">Add or edit projects — updates appear on the live site instantly.</p>
+            </div>
+            <div class="toolbar">
+              <button id="export-btn" class="btn btn--secondary btn--sm">Export JSON</button>
+              <button id="reset-projects-btn" class="btn btn--danger btn--sm">Reset to Default</button>
+              <button id="add-project-btn" class="btn btn--primary btn--sm" style="width: auto;">+ Add Project</button>
+            </div>
+          </div>
+          <div id="projects-list" class="projects-admin-grid"></div>
+        </section>
+
+        <!-- Settings Panel -->
+        <section id="panel-settings" class="panel">
+          <div class="panel__header">
+            <div>
+              <h2 class="panel__title">Site Settings</h2>
+              <p class="panel__subtitle">Changes save to the live site instantly — no redeploy needed.</p>
+            </div>
+          </div>
+          <form id="settings-form" class="settings-form">
+            <h3 style="font-family: 'DM Sans', sans-serif; margin-bottom: 16px; color: var(--color-dark);">Logo &amp; Brand</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="set-logo-primary">Company Name</label>
+                <input type="text" id="set-logo-primary" name="logoNamePrimary" placeholder="Vridhi">
+              </div>
+              <div class="form-group">
+                <label for="set-logo-accent">Accent Name</label>
+                <input type="text" id="set-logo-accent" name="logoNameAccent" placeholder="Infra">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="set-logo-letter">Default Letter (if no image)</label>
+              <input type="text" id="set-logo-letter" name="logoLetter" maxlength="2" placeholder="V">
+              <p class="form-hint">Shown in the orange box when no logo image is uploaded.</p>
+            </div>
+            <div class="form-group">
+              <label>Logo Image</label>
+              <input type="file" id="set-logo-file" accept="image/*">
+              <p class="form-hint">PNG or JPG with transparent background works best. Max 2 MB.</p>
+              <input type="hidden" id="set-logo-image" name="logoImage">
+              <img id="logo-settings-preview" class="image-preview" alt="Logo preview">
+              <button type="button" id="remove-logo-btn" class="btn btn--danger btn--sm" style="margin-top: 10px; display: none;">Remove Logo Image</button>
+            </div>
+
+            <h3 style="font-family: 'DM Sans', sans-serif; margin: 28px 0 16px; color: var(--color-dark);">Contact Information</h3>
+            <div class="form-group">
+              <label for="set-phone">Phone</label>
+              <input type="tel" id="set-phone" name="phone">
+            </div>
+            <div class="form-group">
+              <label for="set-email">Email</label>
+              <input type="email" id="set-email" name="email">
+            </div>
+            <div class="form-group">
+              <label for="set-address">Address</label>
+              <textarea id="set-address" name="address"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="set-hours">Working Hours</label>
+              <input type="text" id="set-hours" name="hours">
+            </div>
+
+            <h3 style="font-family: 'DM Sans', sans-serif; margin: 28px 0 16px; color: var(--color-dark);">Homepage</h3>
+            <div class="form-group">
+              <label for="set-tagline">Hero Tagline</label>
+              <input type="text" id="set-tagline" name="heroTagline">
+            </div>
+            <div class="form-group">
+              <label for="set-description">Hero Description</label>
+              <textarea id="set-description" name="heroDescription"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="set-stat-projects">Projects Stat</label>
+                <input type="text" id="set-stat-projects" name="statProjects" placeholder="10+">
+              </div>
+              <div class="form-group">
+                <label for="set-stat-years">Years Stat</label>
+                <input type="text" id="set-stat-years" name="statYears" placeholder="3+">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="set-stat-clients">Clients Stat</label>
+              <input type="text" id="set-stat-clients" name="statClients" placeholder="30+">
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 24px;">
+              <button type="submit" class="btn btn--primary" style="width: auto;">Save Settings</button>
+              <button type="button" id="reset-settings-btn" class="btn btn--danger btn--sm">Reset Settings</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Project Modal -->
+  <div id="project-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="modal-title" class="modal__title">Add Project</h3>
+        <button class="modal__close" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="project-form">
+        <div class="modal__body">
+          <input type="hidden" id="project-id">
+
+          <div class="form-group">
+            <label for="project-title">Project Title</label>
+            <input type="text" id="project-title" required placeholder="e.g. Green Valley Residences">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="project-category">Category</label>
+              <select id="project-category" required>
+                <option value="Luxury Homes">Luxury Homes</option>
+                <option value="Duplex Homes">Duplex Homes</option>
+                <option value="Residential">Residential</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Industrial">Industrial</option>
+                <option value="Institutional">Institutional</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="project-year">Year</label>
+              <input type="text" id="project-year" required placeholder="2025">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="project-location">Location</label>
+            <input type="text" id="project-location" required placeholder="City name">
+          </div>
+
+          <div class="form-group">
+            <label for="project-description">Description</label>
+            <textarea id="project-description" required placeholder="Brief project description..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Project Photo</label>
+            <div class="image-upload-tabs">
+              <button type="button" class="image-upload-tab active" data-tab="upload">Upload Photo</button>
+              <button type="button" class="image-upload-tab" data-tab="url">Image URL</button>
+            </div>
+            <div id="tab-upload" class="image-tab-panel active">
+              <input type="file" id="project-file" accept="image/*">
+              <p class="form-hint">JPG, PNG or WebP. Max 2 MB.</p>
+            </div>
+            <div id="tab-url" class="image-tab-panel">
+              <input type="url" id="project-image-url" placeholder="https://... or images/projects/photo.jpg">
+              <p class="form-hint">Use a web URL or path like images/projects/photo.jpg</p>
+            </div>
+            <img id="image-preview" class="image-preview" alt="Preview">
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--secondary btn--sm" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm" style="width: auto;">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data-store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
